@@ -1,1 +1,1 @@
-Welcome to the maja wiki!
+Welcome to the Moathon wiki!
