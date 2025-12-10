@@ -1,35 +1,3 @@
-## 🌿 Git 브랜치 전략 및 작업 워크플로우
-
-**핵심 원칙:**
-1.  모든 개발은 `dev` 브랜치에서 시작해서 `dev` 브랜치로 돌아옵니다.
-2.  `main` 브랜치는 건드리지 않습니다 (배포 시에만 사용).
-3.  하나의 이슈(Issue)는 하나의 브랜치(`feat/...`)와 1:1로 대응됩니다.
-<br>
-
-**브랜치 흐름도 (Flowchart):**
-
-```mermaid
-gitGraph
-    commit id: "Init"
-    branch dev
-    checkout dev
-    commit id: "Base Code"
-    
-    branch feat/login
-    checkout feat/login
-    commit id: "Working..."
-    commit id: "Working..."
-    
-    checkout dev
-    merge feat/login id: "Merge PR"
-    
-    branch feat/mypage
-    checkout feat/mypage
-    commit id: "Start Mypage"
-```
-
------
-
 ## 🚀 단계별 작업 가이드 (Step-by-Step)
 
 작업을 시작할 때마다 아래 단계를 순서대로 따라주세요.
@@ -49,7 +17,16 @@ git pull origin dev
 ```
 <br>
 
-### 2. 작업 브랜치 생성 (Create Branch)
+### 2-A. 작업 중인 브랜치 최신화하기 (Merge Branch)
+
+내가 작업 중인 브랜치가 있는 경우, 업데이트한 dev의 내용을 합쳐야 합니다.
+
+```bash
+git checkout feat/작업중인브랜치이름
+git merge dev
+```
+
+### 2-B. 작업 브랜치 생성 (Create Branch)
 
 기능 개발을 위한 전용 브랜치를 생성하고, 생성한 브랜치로 이동합니다. 브랜치명은 명확해야 합니다.
 
@@ -127,7 +104,6 @@ git checkout dev
 git pull origin dev
 git branch -d feat/로그인기능
 ```
-
 -----
 
 ### Tip
@@ -135,3 +111,35 @@ git branch -d feat/로그인기능
 1.  **브랜치 이름**은 영어 소문자로 작성하는 것을 추천합니다. (예: `feat/signup-api`)
 2.  `dev` 브랜치에서는 **절대 직접 작업(`commit`)하지 않습니다.**
 3.  **하루에 최소 1번**은 PR을 날리고 퇴근하는 것을 목표로 하세요. 코드가 너무 많이 쌓이면 리뷰하기 힘듭니다.
+
+-----
+
+## 🌿 Git 브랜치 전략 및 작업 워크플로우
+
+**핵심 원칙:**
+1.  모든 개발은 `dev` 브랜치에서 시작해서 `dev` 브랜치로 돌아옵니다.
+2.  `main` 브랜치는 건드리지 않습니다 (배포 시에만 사용).
+3.  하나의 이슈(Issue)는 하나의 브랜치(`feat/...`)와 1:1로 대응됩니다.
+<br>
+
+**브랜치 흐름도 (Flowchart):**
+
+```mermaid
+gitGraph
+    commit id: "Init"
+    branch dev
+    checkout dev
+    commit id: "Base Code"
+    
+    branch feat/login
+    checkout feat/login
+    commit id: "Working..."
+    commit id: "Working..."
+    
+    checkout dev
+    merge feat/login id: "Merge PR"
+    
+    branch feat/mypage
+    checkout feat/mypage
+    commit id: "Start Mypage"
+```
